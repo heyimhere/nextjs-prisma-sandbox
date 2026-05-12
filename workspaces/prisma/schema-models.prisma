@@ -1,0 +1,42 @@
+// EXERCISE: Schema models
+// ─────────────────────────────────────────────────────────────────────────────
+// The sandbox schema is already defined in prisma/schema.prisma.
+// Study the models below and understand each part:
+//
+// TASKS:
+//   1. Identify the @id field on each model — what type and default?
+//   2. Identify the @unique constraints
+//   3. Trace the one-to-many relation: User → Post
+//   4. Trace the many-to-many relation: Post ↔ Tag
+//   5. Add a new optional field: User.bio String?
+//   6. Add a new model: Category with id, name @unique, posts Post[]
+//   7. Add categoryId to Post and the Category @relation
+//   8. Run: npx prisma migrate dev --name add-category
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Annotated version of prisma/schema.prisma for study:
+
+// model User {
+//   id        Int       @id @default(autoincrement())  // PK, auto-increment
+//   email     String    @unique                         // must be unique
+//   name      String?                                   // optional (nullable)
+//   posts     Post[]                                    // relation field (no DB column)
+//   createdAt DateTime  @default(now())                 // set on create
+//   updatedAt DateTime  @updatedAt                      // set on every update
+// }
+
+// model Post {
+//   id        Int       @id @default(autoincrement())
+//   title     String
+//   content   String?
+//   published Boolean   @default(false)
+//   author    User      @relation(fields: [authorId], references: [id])
+//   authorId  Int                                       // FK column
+//   tags      Tag[]                                     // implicit many-to-many
+//   comments  Comment[]
+//   createdAt DateTime  @default(now())
+//   updatedAt DateTime  @updatedAt
+// }
+
+// TODO: Add bio field to User
+// TODO: Add Category model and relate it to Post
